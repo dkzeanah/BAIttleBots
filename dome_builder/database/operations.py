@@ -6,7 +6,7 @@ for all dome components.
 """
 
 import json
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, Tuple
 from datetime import datetime
 from dome_builder.database.models import DomeDatabase
 from dome_builder.core.materials import Material, MaterialType
