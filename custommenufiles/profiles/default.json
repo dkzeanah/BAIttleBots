@@ -1,0 +1,39 @@
+{
+  "profile_name": "default",
+  "description": "Default menu profile for Geodesic Dome Builder",
+  "version": "1.0",
+  "settings": {
+    "db_path": "dome_builder.db",
+    "hourly_labor_rate": 25.0,
+    "efficiency_factor": 1.0,
+    "auto_save": true,
+    "default_material": "Pine Wooden Dowel",
+    "ghost_input_enabled": true,
+    "background_processing": true
+  },
+  "menu_behavior": {
+    "show_help_on_start": false,
+    "auto_load_last_dome": false,
+    "enable_quick_commands": true,
+    "confirmation_prompts": true
+  },
+  "buckets": {
+    "context": {
+      "enabled": true,
+      "max_entries": 100,
+      "retention_days": 30
+    },
+    "instructions": {
+      "enabled": true,
+      "auto_process": true
+    },
+    "patterns": {
+      "enabled": true,
+      "auto_analyze": true
+    },
+    "analysis": {
+      "enabled": true,
+      "auto_save": true
+    }
+  }
+}

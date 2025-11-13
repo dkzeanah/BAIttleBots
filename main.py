@@ -4,10 +4,16 @@ Geodesic Dome Builder - Main Entry Point
 
 This is the main entry point for the Geodesic Dome Builder system.
 It provides an interactive CLI for creating and managing dome designs.
+
+Usage:
+    python main.py              # Launch classic menu
+    python main.py --enhanced   # Launch enhanced menu with AI features
+    python main.py --help       # Show help
 """
 
 import sys
 import os
+import argparse
 
 # Ensure the dome_builder package is importable
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -183,8 +189,8 @@ def show_help():
     print("\nFor more information, see README.md")
 
 
-def main():
-    """Main application loop."""
+def main_classic():
+    """Classic main application loop."""
     print_banner()
 
     # Initialize UI
@@ -234,6 +240,74 @@ def main():
             print("Invalid choice. Please try again.")
 
     return 0
+
+
+def main_enhanced():
+    """Enhanced menu system with AI features."""
+    try:
+        from dome_builder.menu_system.enhanced_menu import main as enhanced_main
+        return enhanced_main()
+    except ImportError as e:
+        print(f"Error loading enhanced menu system: {e}")
+        print("Falling back to classic menu...")
+        return main_classic()
+
+
+def parse_arguments():
+    """Parse command-line arguments."""
+    parser = argparse.ArgumentParser(
+        description='Geodesic Dome Builder - Design and cost geodesic dome structures',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Examples:
+  %(prog)s                  Launch classic menu interface
+  %(prog)s --enhanced       Launch enhanced menu with AI features
+  %(prog)s --version        Show version information
+
+Enhanced Menu Features:
+  • Profile-based configuration management
+  • Sparse input handling (natural language commands)
+  • Information bucketing and categorization
+  • Pattern analysis and recommendations
+  • GUI database controls
+  • Evergreen seed information system
+  • Dynamic background processing
+
+For more information, see README.md
+        """
+    )
+
+    parser.add_argument(
+        '--enhanced',
+        action='store_true',
+        help='Launch enhanced menu system with AI features'
+    )
+
+    parser.add_argument(
+        '--classic',
+        action='store_true',
+        help='Launch classic menu system (default)'
+    )
+
+    parser.add_argument(
+        '--version',
+        action='version',
+        version='Geodesic Dome Builder v2.0'
+    )
+
+    return parser.parse_args()
+
+
+def main():
+    """Main entry point."""
+    args = parse_arguments()
+
+    # Choose menu system
+    if args.enhanced:
+        return main_enhanced()
+    else:
+        # Default to classic menu
+        return main_classic()
 
 
 if __name__ == "__main__":
